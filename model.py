@@ -29,8 +29,14 @@ def build_id_to_token_vocab(token_to_id):
     
   return id_to_token
 
-# Step 3 - encode_sentence_to_ids (not yet solved)
-# TODO: implement
+# Step 3 - encode_sentence_to_ids
+def encode_sentence_to_ids(sentence, token_to_id, unk_token='<unk>'):
+    l=[]
+
+    for word in sentence.split():
+      tkn_id = token_to_id.get(word,token_to_id[unk_token])
+      l.append(tkn_id)
+    return l
 
 # Step 4 - decode_ids_to_tokens (not yet solved)
 # TODO: implement
