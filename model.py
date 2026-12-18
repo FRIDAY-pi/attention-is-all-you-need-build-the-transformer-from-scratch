@@ -47,8 +47,19 @@ def decode_ids_to_tokens(ids, id_to_token):
         l.append(id_to_token[i])   
     return l
 
-# Step 5 - pad_id_sequence (not yet solved)
-# TODO: implement
+# Step 5 - pad_id_sequence
+def pad_id_sequence(ids, max_len, pad_id):
+ pad_list=ids.copy()
+ l = len(ids) 
+
+ if l < max_len :
+  n = (max_len - l )
+  pad_list = pad_list + [pad_id]*n
+
+ else :
+  pad_list = pad_list[:max_len]
+
+ return pad_list
 
 # Step 6 - stack_padded_sequences_to_batch (not yet solved)
 # TODO: implement
