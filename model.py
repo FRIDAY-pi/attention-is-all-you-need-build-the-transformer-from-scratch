@@ -120,8 +120,21 @@ def build_sinusoidal_positional_encoding(max_len, d_model):
 
     return pe
 
-# Step 13 - add_positional_encoding_to_embeddings (not yet solved)
-# TODO: implement
+# Step 13 - add_positional_encoding_to_embeddings
+def add_positional_encoding_to_embeddings(embeddings, pe):
+
+    # Step 1: Get sequence length
+      shape = embeddings.shape
+      L = shape[1]
+
+    # Step 2: Select positional encoding rows
+      pe[:L]
+
+    # Step 3: Add them to embeddings
+      output = embeddings + pe[:L]
+
+    # Step 4: Return result
+      return output
 
 # Step 14 - build_padding_mask (not yet solved)
 # TODO: implement
