@@ -77,8 +77,13 @@ def scale_embeddings_by_sqrt_d_model(embeddings, d_model):
     e_scaled = math.sqrt(d_model)*embeddings
     return e_scaled
 
-# Step 8 - compute_positional_div_term (not yet solved)
-# TODO: implement
+# Step 8 - compute_positional_div_term
+import torch
+
+def compute_positional_div_term(d_model):
+    i = torch.arange(0, d_model // 2)
+    divisor = torch.pow(10000, -(2 * i) / d_model)
+    return divisor
 
 # Step 9 - build_position_index_column (not yet solved)
 # TODO: implement
