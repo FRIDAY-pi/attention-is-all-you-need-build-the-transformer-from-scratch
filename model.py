@@ -85,8 +85,11 @@ def compute_positional_div_term(d_model):
     divisor = torch.pow(10000, -(2 * i) / d_model)
     return divisor
 
-# Step 9 - build_position_index_column (not yet solved)
-# TODO: implement
+# Step 9 - build_position_index_column
+def build_position_index_column(max_len):
+    tkn_len=max_len
+    pos_col = torch.arange(0,tkn_len,dtype=torch.float32).unsqueeze(1)
+    return pos_col
 
 # Step 10 - fill_even_indices_with_sin (not yet solved)
 # TODO: implement
